@@ -1,0 +1,29 @@
+# Dependencias y compilados
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Variables de entorno y secretos: nunca al repositorio
+.env
+.env.*
+!.env.example
+
+# Datos reales de WMSS: nunca al repositorio
+*.xlsx
+*.xls
+*.csv
+datos/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Registros
+*.log
+npm-debug.log*
