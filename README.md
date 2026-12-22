@@ -2,7 +2,7 @@
 
 Sistema de gestión de bodega para WMSS: existencias por producto, lote, ubicación y cliente; recepciones validadas contra el aviso del cliente; despachos con orden FEFO y verificación por escaneo; bitácora inalterable.
 
-Proyecto de pasantía SENA (Tecnología en Análisis y Desarrollo de Software) de Karen Valeria Cortés Baquero. Caso de estudio: el repositorio no contiene datos reales.
+Proyecto de pasantía SENA (Tecnología en Análisis y Desarrollo de Software) de Karen Valeria Cortés Baquero.
 
 ## Stack
 
