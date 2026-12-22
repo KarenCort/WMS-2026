@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  titulo-pr:
+    name: titulo-pr
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar el título del pull request
+        env:
+          EVENTO: ${{ github.event_name }}
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          if [ "$EVENTO" != "pull_request" ]; then
+            echo "Push a main: no hay título que validar."
+            exit 0
+          fi
+          patron='^(feat|fix|docs|test|refactor|chore|ci)\(WMS-[0-9]+\): .+'
+          if [[ "$TITULO" =~ $patron ]]; then
+            echo "Título válido: $TITULO"
+          else
+            echo "::error::El título debe tener el formato 'tipo(WMS-<n>): qué cambia'. Recibido: $TITULO"
+            exit 1
+          fi
+
+  esquema-bd:
+    name: esquema-bd
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_URL: postgresql://postgres:ci@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear el esquema
+        run: psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f db/esquema_wms.sql
+      - name: Probar las reglas del esquema
+        run: psql "$DB_URL" -v ON_ERROR_STOP=1 -f db/pruebas/pruebas_esquema.sql
